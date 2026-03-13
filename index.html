@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary Practice</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#eef2ff;
+}
+
+.card{
+background:white;
+width:340px;
+margin:auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+img{
+width:200px;
+height:200px;
+object-fit:contain;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#43a047;
+}
+
+input{
+padding:8px;
+font-size:16px;
+margin-top:10px;
+width:200px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>English Vocabulary Practice</h2>
+
+<div class="card">
+
+<h3 id="word"></h3>
+
+<p id="ipa"></p>
+
+<p id="meaning"></p>
+
+<img id="image">
+
+<br><br>
+
+<button onclick="speak()">🔊 Listen</button>
+
+<br><br>
+
+<input id="answer" placeholder="Type the word">
+
+<br><br>
+
+<button onclick="check()">Check</button>
+
+<button onclick="next()">Next</button>
+
+<p id="result"></p>
+
+</div>
+
+
+<script>
+
+let vocab = [
+
+{word:"robot", ipa:"/ˈrəʊbɒt/", meaning:"người máy", img:"https://cdn-icons-png.flaticon.com/512/4712/4712109.png"},
+
+{word:"doll", ipa:"/dɒl/", meaning:"búp bê", img:"https://cdn-icons-png.flaticon.com/512/3468/3468377.png"},
+
+{word:"car", ipa:"/kɑː/", meaning:"ô tô", img:"https://cdn-icons-png.flaticon.com/512/744/744465.png"},
+
+{word:"block", ipa:"/blɒk/", meaning:"khối đồ chơi", img:"https://cdn-icons-png.flaticon.com/512/809/809957.png"},
+
+{word:"card", ipa:"/kɑːd/", meaning:"thẻ", img:"https://cdn-icons-png.flaticon.com/512/3037/3037156.png"},
+
+{word:"dice", ipa:"/daɪs/", meaning:"xúc xắc", img:"https://cdn-icons-png.flaticon.com/512/1046/1046784.png"},
+
+{word:"marble", ipa:"/ˈmɑːbl/", meaning:"viên bi", img:"https://cdn-icons-png.flaticon.com/512/616/616408.png"},
+
+{word:"big", ipa:"/bɪɡ/", meaning:"to", img:"https://cdn-icons-png.flaticon.com/512/565/565547.png"},
+
+{word:"small", ipa:"/smɔːl/", meaning:"nhỏ", img:"https://cdn-icons-png.flaticon.com/512/565/565491.png"},
+
+{word:"apple", ipa:"/ˈæpl/", meaning:"táo", img:"https://cdn-icons-png.flaticon.com/512/415/415682.png"},
+
+{word:"banana", ipa:"/bəˈnɑːnə/", meaning:"chuối", img:"https://cdn-icons-png.flaticon.com/512/590/590685.png"},
+
+{word:"carrot", ipa:"/ˈkærət/", meaning:"cà rốt", img:"https://cdn-icons-png.flaticon.com/512/135/135620.png"},
+
+{word:"cupcake", ipa:"/ˈkʌpkeɪk/", meaning:"bánh cupcake", img:"https://cdn-icons-png.flaticon.com/512/3075/3075977.png"},
+
+{word:"donut", ipa:"/ˈdəʊnʌt/", meaning:"bánh donut", img:"https://cdn-icons-png.flaticon.com/512/1046/1046786.png"},
+
+{word:"onion", ipa:"/ˈʌnjən/", meaning:"hành tây", img:"https://cdn-icons-png.flaticon.com/512/2909/2909899.png"},
+
+{word:"tomato", ipa:"/təˈmɑːtəʊ/", meaning:"cà chua", img:"https://cdn-icons-png.flaticon.com/512/135/135620.png"},
+
+{word:"egg", ipa:"/eɡ/", meaning:"trứng", img:"https://cdn-icons-png.flaticon.com/512/2713/2713474.png"},
+
+{word:"potato", ipa:"/pəˈteɪtəʊ/", meaning:"khoai tây", img:"https://cdn-icons-png.flaticon.com/512/2909/2909843.png"}
+
+]
+
+let index = 0
+
+
+function show(){
+
+document.getElementById("word").innerText = vocab[index].word
+
+document.getElementById("ipa").innerText = vocab[index].ipa
+
+document.getElementById("meaning").innerText = vocab[index].meaning
+
+document.getElementById("image").src = vocab[index].img
+
+}
+
+
+function speak(){
+
+let msg = new SpeechSynthesisUtterance(vocab[index].word)
+
+msg.lang="en-US"
+
+speechSynthesis.speak(msg)
+
+}
+
+
+function check(){
+
+let input = document.getElementById("answer").value.toLowerCase()
+
+if(input == vocab[index].word){
+
+document.getElementById("result").innerHTML="✅ Correct"
+
+}
+
+else{
+
+document.getElementById("result").innerHTML="❌ Try again"
+
+}
+
+}
+
+
+function next(){
+
+index++
+
+if(index >= vocab.length){
+
+index = 0
+
+}
+
+document.getElementById("answer").value=""
+
+document.getElementById("result").innerHTML=""
+
+show()
+
+}
+
+
+show()
+
+</script>
+
+</body>
+</html>
